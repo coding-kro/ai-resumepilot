@@ -38,13 +38,19 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    const token = jwt.sign({ _id: user._id }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
       expiresIn: '15d',
+    });
+
+    res.cookie('token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'none',
+      maxAge: 15 * 24 * 60 * 60 * 1000, //15 days
     });
 
     return res.status(200).json({
       success: true,
-      token,
       user,
     });
   } catch (error) {
@@ -53,6 +59,22 @@ export const loginUser = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: 'Server error',
+    });
+  }
+};
+
+export const getuser = (req, res) => {
+  try {
+    const user = req.user;
+
+    res.status(200).json({
+      message: 'user data fetched',
+      user,
+    });
+  } catch (error) {
+    console.error('Error in getuser controller :', error);
+    res.status(500).json({
+      message: 'Internal server error',
     });
   }
 };
