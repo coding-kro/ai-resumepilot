@@ -1,6 +1,6 @@
 import { oauth2client } from '../config/googleConfig.js';
 import axios from 'axios';
-import userModel from '../models/user.model.js';
+import { userModel } from '../models/user.model.js';
 import jwt from 'jsonwebtoken';
 
 export const loginUser = async (req, res) => {
@@ -59,6 +59,26 @@ export const loginUser = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: 'Server error',
+    });
+  }
+};
+
+export const logoutUser = (req, res) => {
+  try {
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'none',
+    });
+
+    return res.status(200).json({
+      message: 'Logged out successfully',
+    });
+  } catch (error) {
+    console.error('error on logout controller: ', error);
+
+    res.status(500).json({
+      message: 'Internal server error',
     });
   }
 };
