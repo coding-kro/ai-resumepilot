@@ -47,7 +47,7 @@ const Navbar = () => {
           className="font-bold text-lg tracking-tight"
           style={{ fontFamily: "'Syne', sans-serif" }}
         >
-          Career <span className="text-gradient">AI</span>
+          AI <span className="text-gradient">ResumePilot</span>
         </span>
       </Link>
 
