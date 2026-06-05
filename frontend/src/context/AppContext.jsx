@@ -5,7 +5,6 @@ import toast, { Toaster } from 'react-hot-toast';
 const AppContext = createContext();
 
 const url = import.meta.env.VITE_BACKEND_URI;
-console.log(url);
 
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null);
