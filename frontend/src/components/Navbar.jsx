@@ -68,13 +68,13 @@ const Navbar = () => {
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
             <img
-              src={user?.avatar || '/user.png'}
+              src={user?.user?.image || '/user.png'}
               alt="User Avatar"
               className="w-8 h-8 rounded-full object-cover ring-2 ring-white/10"
             />
 
             <span className="text-sm text-white/70">
-              {user?.name?.split(' ')[0] || 'User'}
+              {user?.user?.name?.split(' ')[0] || 'User'}
             </span>
           </Link>
         ) : (
