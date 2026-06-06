@@ -45,16 +45,20 @@ export const loginUser = async (req, res) => {
     res.cookie('token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'none',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 15 * 24 * 60 * 60 * 1000, //15 days
     });
 
     return res.status(200).json({
       success: true,
+      message: 'Login successful',
       user,
     });
   } catch (error) {
-    console.error('Error in login controller:', error);
+    console.error(
+      'Error in login controller:',
+      error.response?.data || error.message || error,
+    );
 
     return res.status(500).json({
       success: false,
@@ -68,7 +72,7 @@ export const logoutUser = (req, res) => {
     res.clearCookie('token', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'none',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     });
 
     return res.status(200).json({
