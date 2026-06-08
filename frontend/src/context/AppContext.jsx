@@ -30,7 +30,7 @@ export const AppProvider = ({ children }) => {
 
   const logoutUser = async () => {
     try {
-      await axios.post(`${url}/api/user/logout`, { withCredentials: true });
+      await axios.get(`${url}/api/user/logout`, { withCredentials: true });
       setUser(null);
       setIsAuth(false);
       toast.success('Logged Out');
