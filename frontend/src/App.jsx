@@ -9,6 +9,7 @@ import Loading from './components/Loading';
 import NotFound from './pages/NotFound';
 import PublicRoutes from './components/PublicRoutes';
 import ProtectedRoutes from './components/ProtectedRoutes';
+import Analyse from './pages/Analyse';
 
 const App = () => {
   const { loading } = useAppData();
@@ -27,6 +28,7 @@ const App = () => {
         </Route>
         <Route element={<ProtectedRoutes />}>
           <Route path="/account" element={<Account />} />
+          <Route path="/analyse" element={<Analyse />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

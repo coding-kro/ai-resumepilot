@@ -2,7 +2,7 @@ import { GoogleGenAI } from '@google/genai';
 import { userModel } from '../models/user.model.js';
 import { ResumeAnalyserPrompt } from '../config/prompt.js';
 
-const genAI = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
+const genAI = new GoogleGenAI({ apiKey: process.env.API_KEY_GEMINI });
 
 export const analyseResponse = async (req, res) => {
   try {
@@ -31,23 +31,33 @@ export const analyseResponse = async (req, res) => {
       });
     }
 
-    const response = await genAI.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: [
-        {
-          role: 'user',
-          parts: [
-            { text: ResumeAnalyserPrompt },
-            {
-              inlineData: {
-                mimeType: 'application/pdf',
-                data: pdfBase64.replace(/^data:application\/pdf;base64,/, ''),
-              },
+    let response;
+    const content = [
+      {
+        role: 'user',
+        parts: [
+          { text: ResumeAnalyserPrompt },
+          {
+            inlineData: {
+              mimeType: 'application/pdf',
+              data: pdfBase64.replace(/^data:application\/pdf;base64,/, ''),
             },
-          ],
-        },
-      ],
-    });
+          },
+        ],
+      },
+    ];
+    
+    try {
+      response = await genAI.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: content,
+      });
+    } catch (error) {
+      response = await genAI.models.generateContent({
+        model: 'gemini-2.5-flash-lite',
+        contents: content,
+      });
+    }
 
     const rawText = response.text?.replace(/```(?:json)?/g, '')?.trim();
 
