@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { router as userRoutes } from './routes/user.route.js';
+import { router as aiRoutes } from './routes/ai.routes.js';
 
 export const app = express();
 
@@ -20,3 +21,5 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/user', userRoutes);
+
+app.use('/api/ai', aiRoutes);
