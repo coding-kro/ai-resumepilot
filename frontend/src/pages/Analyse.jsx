@@ -209,7 +209,7 @@ const Analyse = () => {
                   className="btn-primary flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-semibold"
                 >
                   <Download size={16} />
-                  DownLoad Report
+                  Download Report
                 </button>
               </div>
             </div>

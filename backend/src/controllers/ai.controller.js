@@ -120,7 +120,7 @@ export const jobMatcher = async (req, res) => {
       });
     }
 
-    const user = await userModel.findById(user._id);
+    const user = await userModel.findById(req.user?.id);
 
     if (!user) {
       return res.json({
@@ -152,12 +152,12 @@ export const jobMatcher = async (req, res) => {
     try {
       response = await genAI.models.generateContent({
         model: 'gemini-2.5-flash',
-        contents: [{ role: 'user,parts' }],
+        contents: [{ role: 'user', parts }],
       });
     } catch (error) {
       response = await genAI.models.generateContent({
         model: 'gemini-2.5-flash-lite',
-        contents: [{ role: 'user,parts' }],
+        contents: [{ role: 'user', parts }],
       });
     }
 

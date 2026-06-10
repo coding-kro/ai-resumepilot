@@ -9,7 +9,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Analyse', path: '/analyse' },
-    { name: 'JobMatcher', path: '/jobmatcher' },
+    { name: 'JobMatcher', path: '/job-matcher' },
     { name: 'ResumeBuilder', path: '/resumebuilder' },
     { name: 'InterviewPrep', path: '/interviewprep' },
   ];

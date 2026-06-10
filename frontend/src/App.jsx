@@ -10,6 +10,7 @@ import NotFound from './pages/NotFound';
 import PublicRoutes from './components/PublicRoutes';
 import ProtectedRoutes from './components/ProtectedRoutes';
 import Analyse from './pages/Analyse';
+import JobMatcher from './pages/JobMatcher';
 
 const App = () => {
   const { loading } = useAppData();
@@ -29,6 +30,7 @@ const App = () => {
         <Route element={<ProtectedRoutes />}>
           <Route path="/account" element={<Account />} />
           <Route path="/analyse" element={<Analyse />} />
+          <Route path="/job-matcher" element={<JobMatcher />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
