@@ -150,8 +150,8 @@ const Analyse = () => {
                         className={`h-full bg-linear-to-r ${scoreBar(val.score)} rounded-full transition-all duration-700`}
                         style={{ width: `${val.score}%` }}
                       ></div>
-                      <p className="text-xs text-white/35">{val.feedback}</p>
                     </div>
+                    <p className="text-xs text-white/35">{val.feedback}</p>
                   </div>
                 ))}
               </div>
