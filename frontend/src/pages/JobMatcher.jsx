@@ -5,6 +5,7 @@ import {
   AlertCircle,
   Briefcase,
   ChevronRight,
+  FileText,
   Loader2,
   Plus,
   Upload,
@@ -93,6 +94,7 @@ const JobMatcher = () => {
             </button>
           ))}
         </div>
+
         {mode === 'manual' && (
           <div className="glass-card p-6 flex flex-col gap-5">
             <div className="flex flex-col gap-2">
@@ -147,6 +149,7 @@ const JobMatcher = () => {
             </div>
           </div>
         )}
+
         {mode === 'resume' && (
           <div
             onDragOver={(e) => e.preventDefault()}
@@ -159,11 +162,15 @@ const JobMatcher = () => {
             className="glass-card border-dashed border-white/15 flex flex-col items-center justify-center gap-3 py-10 cursor-pointer hover:border-indigo-500/40 hover:bg-white/2 transition-all duration-300 group"
           >
             <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border-dashed border-indigo-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Upload size={32} className="text-indigo-400" />
+              {file ? (
+                <FileText size={22} className="text-emerald-400" />
+              ) : (
+                <Upload size={32} className="text-indigo-400" />
+              )}
             </div>
             <div className="text-center">
               <p className="font-semibold text-white/80">
-                {result ? 'Analyse another resume' : 'Drop your resume here'}
+                {file ? file.name : 'Drop your resume here'}
               </p>
               <p className="text-white/35 text-sm mt-0.5">
                 or click to browse • PDF only • max 5MB
@@ -182,6 +189,7 @@ const JobMatcher = () => {
             />
           </div>
         )}
+
         {error && (
           <p className="text-red-400 text-sm flex items-center gap-1.5">
             <AlertCircle size={14} />
