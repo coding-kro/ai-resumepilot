@@ -15,6 +15,7 @@ import Interview from './pages/Interview';
 import BuildResume from './pages/BuildResume';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
+import Contact from './pages/Contact';
 
 const App = () => {
   const { loading } = useAppData();
@@ -41,6 +42,7 @@ const App = () => {
 
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/contact" element={<Contact />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
