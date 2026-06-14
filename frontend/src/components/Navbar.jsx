@@ -40,7 +40,7 @@ const Navbar = () => {
       {/* Logo */}
       <Link to="/" className="flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 to-emerald-400 flex justify-center items-center shadow-lg shadow-indigo-500/30 text-lg">
-          📚
+          <img src="/AI.png" alt="AI Logo" className="w-6" />
         </div>
 
         <span
