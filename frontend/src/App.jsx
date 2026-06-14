@@ -13,6 +13,7 @@ import Analyse from './pages/Analyse';
 import JobMatcher from './pages/JobMatcher';
 import Interview from './pages/Interview';
 import BuildResume from './pages/BuildResume';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 
 const App = () => {
   const { loading } = useAppData();
@@ -36,6 +37,8 @@ const App = () => {
           <Route path="/interviewprep" element={<Interview />} />
           <Route path="/resumebuilder" element={<BuildResume />} />
         </Route>
+
+        <Route path="/privacy" element={<PrivacyPolicy />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
