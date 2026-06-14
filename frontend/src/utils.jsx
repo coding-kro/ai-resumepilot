@@ -7,7 +7,7 @@ import {
   MessageSquare,
   ScanText,
 } from 'lucide-react';
-import jsPDF from 'jspdf';
+import { jsPDF } from 'jspdf';
 
 /* ──────────────────────── PLANS ──────────────────────── */
 
@@ -196,109 +196,209 @@ export async function downloadInterview(data) {
 /* ──────────────────────── RESUME PDF ──────────────────────── */
 
 export function generateResumePDF(r) {
-  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const doc = new jsPDF({
+    unit: 'mm',
+    format: 'a4',
+  });
 
-  const W = 210,
-    ml = 15,
-    mr = 15,
-    tw = W - ml - mr;
+  const PAGE_HEIGHT = 297;
+  const ml = 15;
+  const mr = 15;
+  const tw = 210 - ml - mr;
 
   let y = 18;
 
+  const checkPage = (space = 20) => {
+    if (y > PAGE_HEIGHT - space) {
+      doc.addPage();
+      y = 20;
+    }
+  };
+
   const heading = (text) => {
-    doc.setFontSize(8).setFont('helvetica', 'bold').setTextColor(99, 102, 241);
+    checkPage(15);
+
+    doc.setFont('helvetica', 'bold').setFontSize(8).setTextColor(99, 102, 241);
+
     doc.text(text.toUpperCase(), ml, y);
     y += 6;
   };
 
   const addText = (text, size = 9, color = [50, 50, 50]) => {
-    doc.setFontSize(size).setTextColor(...color);
+    if (!text) return;
+
+    doc
+      .setFont('helvetica', 'normal')
+      .setFontSize(size)
+      .setTextColor(...color);
+
     const lines = doc.splitTextToSize(text, tw);
+
+    checkPage(lines.length * 5);
+
     doc.text(lines, ml, y);
     y += lines.length * 4.5;
   };
 
-  /* Header */
-  doc.setFontSize(20).setTextColor(20);
-  doc.text(r.name, ml, y);
+  // Header
+  doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(20);
+
+  doc.text(r.name || '', ml, y);
   y += 7;
 
-  const contact = [r.email, r.phone, r.location, r.linkedin]
+  const contact = [
+    r.email,
+    r.phone,
+    r.location,
+    r.linkedin,
+    r.github,
+    r.portfolio,
+  ]
     .filter(Boolean)
-    .join('  •  ');
+    .join('   • ');
 
-  doc.setFontSize(9).setTextColor(120);
-  doc.text(contact, ml, y);
-  y += 10;
+  doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(120);
 
-  /* Summary */
+  const contactLines = doc.splitTextToSize(contact, tw);
+  doc.text(contactLines, ml, y);
+  y += contactLines.length * 4.5 + 5;
+
+  // Summary
   if (r.summary) {
     heading('Summary');
     addText(r.summary);
-    y += 4;
+    y += 3;
   }
 
-  /* Experience */
-  if (r.experience?.length) {
+  // Experience
+  if (r.experience && r.experience.length) {
     heading('Experience');
 
     r.experience.forEach((e) => {
-      doc.setFontSize(10).setTextColor(20);
-      doc.text(`${e.title} · ${e.company}`, ml, y);
-      y += 5;
+      checkPage(30);
 
-      e.bullets?.forEach((b) => {
-        addText('• ' + b, 9);
-      });
+      doc.setFont('helvetica', 'bold').setFontSize(10).setTextColor(20);
+
+      doc.text(`${e.title || ''} · ${e.company || ''}`, ml, y);
 
       y += 4;
+
+      const details = [
+        e.location,
+        e.startDate ? `${e.startDate} - ${e.endDate || 'Present'}` : '',
+      ]
+        .filter(Boolean)
+        .join(' • ');
+
+      if (details) {
+        doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(120);
+
+        doc.text(details, ml, y);
+        y += 5;
+      }
+
+      if (e.bullets && e.bullets.length) {
+        e.bullets.forEach((bullet) => {
+          addText(`• ${bullet}`);
+        });
+      }
+
+      y += 3;
     });
   }
 
-  /* Education */
-  if (r.education?.length) {
+  // Education
+  if (r.education && r.education.length) {
     heading('Education');
 
     r.education.forEach((e) => {
-      doc.text(`${e.degree} · ${e.school}`, ml, y);
-      y += 5;
+      checkPage(20);
+
+      doc.setFont('helvetica', 'bold').setFontSize(10).setTextColor(20);
+
+      doc.text(`${e.degree || ''} · ${e.school || ''}`, ml, y);
+
+      y += 4;
+
+      const duration =
+        e.startYear && e.endYear
+          ? `${e.startYear} - ${e.endYear}`
+          : e.endYear || e.startYear || '';
+
+      const details = [e.location, duration].filter(Boolean).join(' • ');
+
+      if (details) {
+        doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(120);
+
+        doc.text(details, ml, y);
+        y += 4;
+      }
+
+      if (e.gpa) {
+        doc.setFontSize(8).setTextColor(80);
+        doc.text(`GPA: ${e.gpa}`, ml, y);
+        y += 4;
+      }
+
+      y += 2;
     });
   }
 
-  /* Skills */
+  // Skills
   if (r.skills) {
     heading('Skills');
 
-    if (r.skills.technical?.length) {
-      addText('Technical: ' + r.skills.technical.join(', '));
-    }
+    const skills = [...(r.skills.technical || []), ...(r.skills.soft || [])];
 
-    if (r.skills.soft?.length) {
-      addText('Soft: ' + r.skills.soft.join(', '));
-    }
+    addText(skills.join(', '));
   }
 
-  /* Projects */
-  if (r.projects?.length) {
+  // Projects
+  if (r.projects && r.projects.length) {
     heading('Projects');
 
     r.projects.forEach((p) => {
-      doc.setFontSize(10).setTextColor(20);
-      doc.text(p.name, ml, y);
+      checkPage(25);
+
+      doc.setFont('helvetica', 'bold').setFontSize(10).setTextColor(20);
+
+      doc.text(p.name || '', ml, y);
       y += 5;
 
+      if (p.technologies && p.technologies.length) {
+        doc.setFontSize(8).setTextColor(120);
+        doc.text(`Tech: ${p.technologies.join(', ')}`, ml, y);
+        y += 4;
+      }
+
       addText(p.description);
-      y += 4;
+
+      if (p.link) {
+        doc.setTextColor(99, 102, 241);
+
+        doc.textWithLink('Project Link', ml, y, {
+          url: p.link,
+        });
+
+        y += 5;
+      }
+
+      y += 2;
     });
   }
 
-  /* Certifications */
-  if (r.certifications?.length) {
+  // Certifications
+  if (r.certifications && r.certifications.length) {
     heading('Certifications');
-    addText(r.certifications.join(' • '));
+
+    r.certifications.forEach((cert) => {
+      addText(`• ${cert}`);
+    });
   }
 
-  doc.save(`${r.name}_resume.pdf`);
+  const fileName = (r.name || 'resume').replace(/\s+/g, '_').toLowerCase();
+
+  doc.save(`${fileName}_resume.pdf`);
 }
 
 /* ──────────────────────── STYLES HELPERS ──────────────────────── */

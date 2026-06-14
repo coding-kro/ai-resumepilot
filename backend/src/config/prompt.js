@@ -79,6 +79,8 @@ Return ONLY valid JSON with this exact structure:
   "phone": "phone number",
   "location": "City, Country",
   "linkedin": "linkedin url or empty string",
+  "github": "github url or empty string",
+  "portfolio": "portfolio url or empty string",
   "summary": "3-4 sentence powerful professional summary optimized for ATS",
   "experience": [
     {
@@ -98,7 +100,8 @@ Return ONLY valid JSON with this exact structure:
       "degree": "Degree Name",
       "school": "Institution Name",
       "location": "City, Country",
-      "year": "Graduation Year",
+      "startYear": "Start Year",
+      "endYear": "End Year or Expected Graduation Year",
       "gpa": "GPA if provided or empty string"
     }
   ],

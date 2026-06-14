@@ -26,7 +26,8 @@ const blankEdu = () => ({
   degree: '',
   school: '',
   location: '',
-  year: '',
+  startYear: '',
+  endYear: '',
   gpa: '',
 });
 
@@ -91,6 +92,8 @@ const BuildResume = () => {
     phone: '',
     location: '',
     linkedin: '',
+    github: '',
+    portfolio: '',
   });
 
   const [summary, setSummary] = useState('');
@@ -247,6 +250,18 @@ const BuildResume = () => {
                   value={basics.linkedin}
                   onChange={(v) => setBasics((p) => ({ ...p, linkedin: v }))}
                   placeholder="linkedin.com/in/jhondoe"
+                />
+                <Field
+                  label="Github Url"
+                  value={basics.github}
+                  onChange={(v) => setBasics((p) => ({ ...p, github: v }))}
+                  placeholder="github.com/jhondoe"
+                />
+                <Field
+                  label="Portfolio Url"
+                  value={basics.portfolio}
+                  onChange={(v) => setBasics((p) => ({ ...p, portfolio: v }))}
+                  placeholder="yourportfolio.com"
                 />
                 <Field
                   label="Professinal Summary (AI will enhance it)"
@@ -416,11 +431,21 @@ const BuildResume = () => {
                       placeholder="Mumbai, India"
                     />
                     <Field
-                      label="Year"
-                      value={edu.year}
+                      label="Start Year"
+                      value={edu.startYear}
                       onChange={(v) =>
                         setEducation((p) =>
-                          p.map((e, i) => (i === ei ? { ...e, year: v } : e)),
+                          p.map((e, i) => (i === ei ? { ...e, startYear: v } : e)),
+                        )
+                      }
+                      placeholder="2023"
+                    />
+                    <Field
+                      label="End Year"
+                      value={edu.endYear}
+                      onChange={(v) =>
+                        setEducation((p) =>
+                          p.map((e, i) => (i === ei ? { ...e, endYear: v } : e)),
                         )
                       }
                       placeholder="2026"
@@ -617,6 +642,8 @@ const BuildResume = () => {
                     result.phone,
                     result.location,
                     result.linkedin,
+                    result.github,
+                    result.portfolio,
                   ]
                     .filter(Boolean)
                     .map((v, i) => (
@@ -681,7 +708,7 @@ const BuildResume = () => {
                         {e.degree} • {e.school}
                       </span>
                       <span className="text-white/35 text-xs">
-                        {e.year} {e.gpa ? `• GPA ${e.gpa}` : ''}
+                        {e.startYear} - {e.endYear || 'Present'} {e.gpa ? `• GPA ${e.gpa}` : ''}
                       </span>
                     </div>
                   ))}
