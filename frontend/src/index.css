@@ -120,3 +120,23 @@
 .animate-slide-up {
   animation: slideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+
+/* Modern thin scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  transition: background 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5); /* cyan glow */
+}
