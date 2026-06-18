@@ -15,8 +15,6 @@ const Login = () => {
   const uri = import.meta.env.VITE_BACKEND_URI;
 
   const handleGoogleLogin = async (authResult) => {
-    console.log('Google response:', authResult);
-
     setLoading(true);
     try {
       const result = await axios.post(
@@ -28,8 +26,6 @@ const Login = () => {
           withCredentials: true,
         },
       );
-
-      console.log('Backend response:', result.data);
 
       toast.success(result.data.message);
       setUser(result.data.user);

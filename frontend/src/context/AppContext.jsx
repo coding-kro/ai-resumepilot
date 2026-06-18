@@ -17,7 +17,7 @@ export const AppProvider = ({ children }) => {
         withCredentials: true,
       });
 
-      setUser(data);
+      setUser(data.user);
       setIsAuth(true);
     } catch (error) {
       console.error('Error on fetchUser:', error);

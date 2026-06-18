@@ -5,26 +5,25 @@ import { HashLink } from 'react-router-hash-link';
 const Account = () => {
   const { user, logoutUser } = useAppData();
 
-  const isPro =
-    user?.user?.subscription && new Date() < new Date(user.user.subscription);
+  const isPro = user?.subscription && new Date() < new Date(user?.subscription);
 
-  const freeLeft = Math.max(0, 3 - (user?.user?.freeRequestsUsed || 0));
+  const freeLeft = Math.max(0, 3 - (user?.freeRequestsUsed || 0));
 
   return (
     <div className="bg-page flex items-start  justify-center px-4 pt-28 pb-12">
       <div className="w-full max-w-xl flex flex-col gap-5">
         <div className="glass-card p-6 flex items-center gap-4">
           <img
-            src={user?.user?.image || '/user.png'}
+            src={user?.image || '/user.png'}
             alt="user_img"
             className="w-16 h-16 rounded-2xl object-cover ring-2 ring-white/10"
           />
 
           <div className="flex-1 min-w-0">
-            <h2 className="font-bold text-lg truncate">{user?.user?.name}</h2>
+            <h2 className="font-bold text-lg truncate">{user?.name}</h2>
             <p className="text-white/40 text-sm flex items-center gap-1.5 truncate">
               <Mail size={12} />
-              {user?.user?.email}
+              {user?.email}
             </p>
           </div>
           <button
@@ -55,14 +54,11 @@ const Account = () => {
             {isPro ? (
               <p className="text-white/40 text-sm flex items-center gap-1.5 mt-0.5">
                 <Calendar size={12} /> Expires{' '}
-                {new Date(user?.user?.subscription).toLocaleDateString(
-                  'en-IN',
-                  {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  },
-                )}
+                {new Date(user?.subscription).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
               </p>
             ) : (
               <p className="text-white/40 text-sm mt-0.5">
@@ -86,7 +82,7 @@ const Account = () => {
             <div className="flex justify-between text-sm">
               <span className="text-white/50">Free requests used</span>
               <span className="text-white/70 font-medium">
-                {user?.user?.freeRequestsUsed || 0}/3
+                {user?.freeRequestsUsed || 0}/3
               </span>
             </div>
 
@@ -94,7 +90,7 @@ const Account = () => {
               <div
                 className="h-full bg-linear-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-500"
                 style={{
-                  width: `${((user?.user?.freeRequestsUsed || 0) / 3) * 100}%`,
+                  width: `${((user?.freeRequestsUsed || 0) / 3) * 100}%`,
                 }}
               ></div>
               {freeLeft === 0 && (

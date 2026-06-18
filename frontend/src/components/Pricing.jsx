@@ -3,13 +3,15 @@ import { useAppData } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle, Shield } from 'lucide-react';
 import { plans } from '../utils';
+import axios from 'axios';
+import toast from 'react-hot-toast';
 
 function StatusBadge() {
   const { isAuth, user } = useAppData();
 
   if (!isAuth) return null;
 
-  const isPro = user?.subscription && new Date() < new Date(user.subscription);
+  const isPro = user?.subscription && new Date() < new Date(user?.subscription);
 
   return (
     <div
@@ -32,9 +34,12 @@ function StatusBadge() {
 }
 
 function PlanCTA({ plan, highlight }) {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
   const { isAuth, user, setUser } = useAppData();
   const isPro =
-    isAuth && user?.subscription && new Date() < new Date(user.subscription);
+    isAuth && user?.subscription && new Date() < new Date(user?.subscription);
 
   if (isAuth) {
     if (plan.name === 'Free') {
@@ -53,22 +58,72 @@ function PlanCTA({ plan, highlight }) {
     }
   }
 
-  const navigate = useNavigate();
+  const handleSubscribe = async (price) => {
+    try {
+      setLoading(true);
 
-  const [loading, setLoading] = useState(false);
+      const uri = import.meta.env.VITE_BACKEND_URI;
 
-  const handleSubscribe = async () => {
-    if (!isAuth) {
-      navigate('/login');
-      return;
+      const duration = price === '₹299' ? 1 : 6;
+
+      const { data } = await axios.post(
+        `${uri}/api/payment/checkout`,
+        { duration },
+        { withCredentials: true },
+      );
+
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: data.order.amount,
+        currency: 'INR',
+        name: 'AI ResumePilot',
+        description:
+          'Make your resume stand out with AI-powered optimization and personalized insights.',
+        order_id: data.order.id,
+
+        handler: async function (response) {
+          const { razorpay_payment_id, razorpay_order_id, razorpay_signature } =
+            response;
+
+          try {
+            const { data } = await axios.post(
+              `${uri}/api/payment/verify`,
+              { razorpay_payment_id, razorpay_order_id, razorpay_signature },
+              { withCredentials: true },
+            );
+
+            toast.success(data.message);
+            setUser(data.user);
+            navigate('/account');
+            setLoading(false);
+          } catch (error) {
+            setLoading(false);
+            toast.error(
+              error.response?.data?.message ||
+                'Payment verification failed. Please contact support.',
+            );
+          }
+        },
+        theme: {
+          color: '#F37254',
+        },
+      };
+
+      const razorpay = new window.Razorpay(options);
+      razorpay.open();
+    } catch (error) {
+      setLoading(false);
+      toast.error(
+        error.response?.data?.message ||
+          'Something went wrong. Please try again later.',
+      );
     }
-    console.log('Getting pro plan');
   };
 
   return (
     <button
       className={`mt-auto text-center text-sm font-semibold py-3 rounded-xl transition-all duration-200 ${highlight ? 'btn-primary' : 'bg-white/6 hover:bg-white/10 border border-white/10 text-white'}`}
-      onClick={handleSubscribe}
+      onClick={() => handleSubscribe(plan.price)}
       disabled={loading}
     >
       {loading ? 'Please Wait...' : plan.cta}

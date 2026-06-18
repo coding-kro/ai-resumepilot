@@ -41,7 +41,7 @@ const Hero = () => {
         style={{ animationDelay: '0.2s' }}
       >
         <Link
-          to={isAuth ? '/jobmatcher' : '/login'}
+          to={isAuth ? '/job-matcher' : '/login'}
           className="btn-primary px-7 py-3.5 rounded-xl text-base font-semibold"
         >
           {isAuth ? (

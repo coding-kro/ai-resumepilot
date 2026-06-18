@@ -3,6 +3,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { router as userRoutes } from './routes/user.route.js';
 import { router as aiRoutes } from './routes/ai.routes.js';
+import { router as paymentRoutes } from './routes/payment.routes.js';
 
 export const app = express();
 
@@ -23,3 +24,5 @@ app.get('/', (req, res) => {
 app.use('/api/user', userRoutes);
 
 app.use('/api/ai', aiRoutes);
+
+app.use('/api/payment', paymentRoutes);
